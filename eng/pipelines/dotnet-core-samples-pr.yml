@@ -20,7 +20,7 @@ resources:
   repositories:
   - repository: VersionsRepo
     type: github
-    endpoint: public
+    endpoint: 'GitHub - dotnet + NuGet'
     name: dotnet/versions
     ref: ${{ variables['gitHubVersionsRepoInfo.branch'] }}
 
