@@ -19,9 +19,9 @@
         return find(pkg, "#") != 0 && !(isAlpine && index = len(ARGS["pkgs"]) - 1)
     }}
 }}{{
-if isDnf && len(upgradePkgs) > 0:dnf --refresh do -y{{ARGS["pkg-mgr-opts"]}} \
+if isDnf && len(upgradePkgs) > 0:dnf --refresh do -y --setopt=install_weak_deps=False{{ARGS["pkg-mgr-opts"]}} \
         --action=install \^
-elif isDnf:dnf install -y{{ARGS["pkg-mgr-opts"]}} \^
+elif isDnf:dnf install -y --setopt=install_weak_deps=False{{ARGS["pkg-mgr-opts"]}} \^
 elif isApk:apk add --upgrade --no-cache{{ARGS["pkg-mgr-opts"]}} \^
 elif isTdnf:tdnf install -y{{ARGS["pkg-mgr-opts"]}} \^
 else:apt-get update \

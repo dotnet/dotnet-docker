@@ -5,9 +5,9 @@
             for example globalization support ^
 
     set distrolessStagingDir to "/staging" ^
-    set installerImage to VARIABLES[cat("azurelinux|", OS_VERSION_NUMBER, "|core")] ^
-    set baseImage to VARIABLES[cat("azurelinux|", OS_VERSION_NUMBER, "|distroless-minimal")] ^
     set isAzureLinux3 to defined(match(OS_VERSION, "^azurelinux3")) ^
+    set installerImage to VARIABLES[cat("azurelinux|", OS_VERSION_NUMBER, "|core")] ^
+    set baseImage to VARIABLES[cat("azurelinux|", OS_VERSION_NUMBER, when(isAzureLinux3, "|distroless-minimal", "|distroless"))] ^
     set pkgMgrDir to when(isAzureLinux3, "tdnf", "dnf") ^
     set username to "app" ^
     set nonRootUser to "$APP_UID" ^
@@ -51,15 +51,16 @@ RUN {{InsertTemplate("Dockerfile.linux.non-root-user-staged",
 
 # Clean up staging
 RUN {{if !isAzureLinux3:\
-    # Bash is a transient dependency of glibc.
-    # Remove it since this is a Distroless image.
-    rpm --erase --nodeps --root {{distrolessStagingDir}} bash \
+    # Bash (and its ncurses dependencies) is a transient dependency of glibc.
+    # Remove them since this is a Distroless image.
+    rpm --erase --nodeps --root {{distrolessStagingDir}} bash ncurses-base ncurses-libs \
     && }}rm -rf \
         {{distrolessStagingDir}}/etc/{{pkgMgrDir}} \
         {{distrolessStagingDir}}/run/* \
         {{distrolessStagingDir}}/var/cache/{{pkgMgrDir}} \
         {{distrolessStagingDir}}/var/lib/rpm \
-        {{distrolessStagingDir}}/usr/share/doc \
+        {{distrolessStagingDir}}/usr/share/doc \{{if !isAzureLinux3:
+        {{distrolessStagingDir}}/usr/share/locale \}}
         {{distrolessStagingDir}}/usr/share/man \
     && find {{distrolessStagingDir}}/var/log -type f -size +0 -delete
 

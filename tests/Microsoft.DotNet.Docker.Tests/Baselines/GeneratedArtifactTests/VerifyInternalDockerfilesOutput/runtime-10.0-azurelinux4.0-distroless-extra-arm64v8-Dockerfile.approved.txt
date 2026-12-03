@@ -3,7 +3,7 @@ ARG REPO=mcr.microsoft.com/dotnet/runtime-deps
 # Installer image
 FROM mcr.microsoft.com/azurelinux/core:4 AS installer
 
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         ca-certificates \
         gzip \
         tar \

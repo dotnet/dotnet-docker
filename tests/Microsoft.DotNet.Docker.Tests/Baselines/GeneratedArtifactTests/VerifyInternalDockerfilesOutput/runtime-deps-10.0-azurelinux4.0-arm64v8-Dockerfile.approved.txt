@@ -8,7 +8,7 @@ ENV \
     # Enable detection of running in a container
     DOTNET_RUNNING_IN_CONTAINER=true
 
-RUN dnf --refresh do -y \
+RUN dnf --refresh do -y --setopt=install_weak_deps=False \
         --action=install \
         ca-certificates \
         \
@@ -24,7 +24,7 @@ RUN dnf --refresh do -y \
     && dnf clean all
 
 # Create a non-root user and group
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         shadow-utils \
     && groupadd \
         --gid=$APP_UID \
