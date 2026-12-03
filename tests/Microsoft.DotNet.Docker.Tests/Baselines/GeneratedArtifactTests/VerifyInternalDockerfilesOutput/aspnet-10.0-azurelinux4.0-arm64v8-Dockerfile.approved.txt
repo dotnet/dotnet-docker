@@ -3,7 +3,7 @@ ARG REPO=mcr.microsoft.com/dotnet/runtime
 # Installer image
 FROM $REPO:0.0.0-azurelinux4.0-arm64v8 AS installer
 
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         gzip \
         tar \
     && dnf clean all

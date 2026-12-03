@@ -1,18 +1,15 @@
 # Installer image
 FROM mcr.microsoft.com/azurelinux/core:4 AS installer
 
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         shadow-utils \
     && dnf clean all
 
 # Install .NET's dependencies into a staging location
 RUN mkdir /staging \
-    && dnf install -y --use-host-config --installroot /staging \
+    && dnf install -y --setopt=install_weak_deps=False --use-host-config --installroot /staging \
         # .NET dependencies
-        glibc \
-        libgcc \
         libstdc++ \
-        openssl-libs \
     && dnf clean all --use-host-config --installroot /staging
 
 # Create a non-root user and group
@@ -32,21 +29,22 @@ RUN groupadd \
 
 # Clean up staging
 RUN \
-    # Bash is a transient dependency of glibc.
-    # Remove it since this is a Distroless image.
-    rpm --erase --nodeps --root /staging bash \
+    # Bash (and its ncurses dependencies) is a transient dependency of glibc.
+    # Remove them since this is a Distroless image.
+    rpm --erase --nodeps --root /staging bash ncurses-base ncurses-libs \
     && rm -rf \
         /staging/etc/dnf \
         /staging/run/* \
         /staging/var/cache/dnf \
         /staging/var/lib/rpm \
         /staging/usr/share/doc \
+        /staging/usr/share/locale \
         /staging/usr/share/man \
     && find /staging/var/log -type f -size +0 -delete
 
 
 # .NET runtime-deps image
-FROM mcr.microsoft.com/azurelinux/core:4-distroless-minimal
+FROM mcr.microsoft.com/azurelinux/core:4-distroless
 
 ENV \
     # UID of the non-root user 'app'
