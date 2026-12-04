@@ -248,7 +248,9 @@ public abstract class ProductImageTests
     {
         { OS: { Family: OSFamily.AzureLinux, Version: "4.0" } } =>
             [
-                "SymCrypt",
+                // On arm64, libsymcrypt.so lacks the ELF .note.package metadata that Syft uses to
+                // detect packages in images without an RPM database, so SymCrypt is not reported.
+                .. imageData.Arch == Arch.Arm64 ? Array.Empty<string>() : ["SymCrypt"],
                 "SymCrypt-OpenSSL",
                 "azurelinux-gpg-keys",
                 "azurelinux-release",
