@@ -14,6 +14,7 @@ internal static class OS
     // Alpine
     public static OSInfo AlpineFloating { get; } = new(OSType.Linux, OSFamily.Alpine, "");
     public static OSInfo Alpine324 { get; } = AlpineFloating with { Version = "3.24" };
+    public static OSInfo Alpine325 { get; } = AlpineFloating with { Version = "3.25" };
 
     // Azure Linux
     public static OSInfo AzureLinux30 { get; } = new(OSType.Linux, OSFamily.AzureLinux, "3.0");
