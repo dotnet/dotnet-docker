@@ -10,6 +10,7 @@
     set isAzureLinux to find(OS_VERSION, "azurelinux") >= 0 ^
     set isDistrolessAzureLinux to defined(match(OS_VERSION, "^azurelinux\d+\.\d+-distroless$")) ^
     set isAzureLinux3 to defined(match(OS_VERSION, "^azurelinux3")) ^
+    set isDistrolessAzureLinux4 to isDistrolessAzureLinux && !isAzureLinux3 ^
     set isFullAzureLinux to isAzureLinux && !isDistrolessAzureLinux ^
 
     set dotnetDepsComment to "# .NET dependencies" ^
@@ -20,23 +21,25 @@
             "ca-certificates-bundle",
             "ca-certificates")) ^
 
-    set basePkgs to when(isAzureLinux,
-        [
-            "glibc",
-            "libgcc",
-            "openssl-libs"
-        ],
-        when(isAlpine,
+    set basePkgs to when(isDistrolessAzureLinux4,
+        [],
+        when(isAzureLinux,
             [
+                "glibc",
                 "libgcc",
-                cat("libssl", VARIABLES[cat("libssl|", OS_VERSION_BASE)])
+                "openssl-libs"
             ],
-            [
-                "libc6",
-                "libgcc-s1",
-                cat("libssl", VARIABLES[cat("libssl|", OS_VERSION_BASE)])
-            ]
-        )) ^
+            when(isAlpine,
+                [
+                    "libgcc",
+                    cat("libssl", VARIABLES[cat("libssl|", OS_VERSION_BASE)])
+                ],
+                [
+                    "libc6",
+                    "libgcc-s1",
+                    cat("libssl", VARIABLES[cat("libssl|", OS_VERSION_BASE)])
+                ]
+            ))) ^
 
     set standardPkgs to sort(cat(basePkgs,
         when(isAzureLinux || isAlpine,
@@ -50,23 +53,27 @@
 
     set extraPkgs to
         sort(cat(standardPkgs,
-            when (isAzureLinux,
-            [
-                "icu",
-                "tzdata"
-            ],
-            when(isAlpine,
-            [
-                "icu-data-full",
-                "icu-libs",
-                "tzdata"
-            ],
-            [
-                cat("libicu", VARIABLES[cat("libicu|", OS_VERSION_BASE)]),
-                "tzdata",
-                "tzdata-legacy"
-            ]
-        )))) ^
+            when(isDistrolessAzureLinux4,
+                [
+                    "icu"
+                ],
+                when (isAzureLinux,
+                [
+                    "icu",
+                    "tzdata"
+                ],
+                when(isAlpine,
+                [
+                    "icu-data-full",
+                    "icu-libs",
+                    "tzdata"
+                ],
+                [
+                    cat("libicu", VARIABLES[cat("libicu|", OS_VERSION_BASE)]),
+                    "tzdata",
+                    "tzdata-legacy"
+                ]
+            ))))) ^
 
     set pkgs to
         when(ARGS["is-aot"],

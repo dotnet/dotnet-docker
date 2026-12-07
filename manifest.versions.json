@@ -15,7 +15,7 @@
     "azurelinux|3.0|core": "mcr.microsoft.com/azurelinux/base/core:3.0",
     "azurelinux|3.0|distroless-minimal": "mcr.microsoft.com/azurelinux/distroless/minimal:3.0",
     "azurelinux|4.0|core": "mcr.microsoft.com/azurelinux/core:4",
-    "azurelinux|4.0|distroless-minimal": "mcr.microsoft.com/azurelinux/core:4-distroless-minimal",
+    "azurelinux|4.0|distroless": "mcr.microsoft.com/azurelinux/core:4-distroless",
 
     "alpine|floating-tag-version": "alpine3.24",
     "alpine|11.0|floating-tag-version": "alpine3.24",
@@ -80,6 +80,7 @@
     "libicu|resolute": "78",
 
     "libssl|alpine3.24": "3",
+    "libssl|alpine3.25": "3",
     "libssl|noble": "3t64",
     "libssl|resolute": "3t64",
 

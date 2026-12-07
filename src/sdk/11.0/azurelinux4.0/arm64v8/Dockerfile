@@ -2,7 +2,7 @@ ARG REPO=mcr.microsoft.com/dotnet/aspnet
 # Installer image
 FROM $REPO:11.0.0-azurelinux4.0-arm64v8 AS installer
 
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         gzip \
         tar \
     && dnf clean all
@@ -45,7 +45,7 @@ ENV \
     # PowerShell telemetry for docker image usage
     POWERSHELL_DISTRIBUTION_CHANNEL=PSDocker-DotnetSDK-Azure-Linux-4.0-arm64
 
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         git \
         libatomic \
         tar \

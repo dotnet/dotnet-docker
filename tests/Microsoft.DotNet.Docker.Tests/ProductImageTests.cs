@@ -246,6 +246,24 @@ public abstract class ProductImageTests
 
     private static string[] GetDistrolessBasePackages(ProductImageData imageData) => imageData switch
     {
+        { OS: { Family: OSFamily.AzureLinux, Version: "4.0" } } =>
+            [
+                // On arm64, libsymcrypt.so lacks the ELF .note.package metadata that Syft uses to
+                // detect packages in images without an RPM database, so SymCrypt is not reported.
+                .. imageData.Arch == Arch.Arm64 ? Array.Empty<string>() : ["SymCrypt"],
+                "SymCrypt-OpenSSL",
+                "azurelinux-gpg-keys",
+                "azurelinux-release",
+                "azurelinux-release-common",
+                "azurelinux-release-identity-basic",
+                "azurelinux-repos",
+                "filesystem",
+                "glibc-common",
+                "glibc-minimal-langpack",
+                "gpg-pubkey",
+                "setup",
+                "zlib-ng"
+            ],
         { OS.Family: OSFamily.AzureLinux } =>
             [
                     "SymCrypt",
@@ -265,6 +283,21 @@ public abstract class ProductImageTests
 
     private static IEnumerable<string> GetRuntimeDepsPackages(ProductImageData imageData) => imageData switch
     {
+        { OS: var os } when os == OS.AzureLinux40Distroless =>
+            [
+                "glibc",
+                "libgcc",
+                "libstdc++",
+                "openssl"
+            ],
+        { OS: { Family: OSFamily.AzureLinux, Version: "4.0" } } =>
+            [
+                "ca-certificates",
+                "glibc",
+                "libgcc",
+                "libstdc++",
+                "openssl-libs"
+            ],
         { OS.Family: OSFamily.AzureLinux } =>
             [
                 "glibc",
@@ -338,6 +371,11 @@ public abstract class ProductImageTests
 
     private static string[] GetExtraPackages(ProductImageData imageData) => imageData switch
     {
+        { IsDistroless: true, OS: { Family: OSFamily.AzureLinux, Version: "4.0" } } =>
+            [
+                "icu",
+                "libicu"
+            ],
         { IsDistroless: true, OS.Family: OSFamily.AzureLinux } =>
             [
                     "icu",
