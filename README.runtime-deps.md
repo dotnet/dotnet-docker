@@ -65,7 +65,9 @@ Tags | Dockerfile | OS Version
 11.0.0-resolute-chiseled-amd64, 11.0-resolute-chiseled-amd64, 11.0.0-resolute-chiseled, 11.0-resolute-chiseled | [Dockerfile](src/runtime-deps/11.0/resolute-chiseled/amd64/Dockerfile) | Ubuntu 26.04
 11.0.0-resolute-chiseled-extra-amd64, 11.0-resolute-chiseled-extra-amd64, 11.0.0-resolute-chiseled-extra, 11.0-resolute-chiseled-extra | [Dockerfile](src/runtime-deps/11.0/resolute-chiseled-extra/amd64/Dockerfile) | Ubuntu 26.04
 11.0.0-alpine3.24-amd64, 11.0-alpine3.24-amd64, 11.0-alpine-amd64, 11.0.0-alpine3.24, 11.0-alpine3.24, 11.0-alpine | [Dockerfile](src/runtime-deps/11.0/alpine3.24/amd64/Dockerfile) | Alpine 3.24
+11.0.0-alpine3.25-amd64, 11.0-alpine3.25-amd64, 11.0.0-alpine3.25, 11.0-alpine3.25 | [Dockerfile](src/runtime-deps/11.0/alpine3.25/amd64/Dockerfile) | Alpine 3.25
 11.0.0-alpine3.24-extra-amd64, 11.0-alpine3.24-extra-amd64, 11.0-alpine-extra-amd64, 11.0.0-alpine3.24-extra, 11.0-alpine3.24-extra, 11.0-alpine-extra | [Dockerfile](src/runtime-deps/11.0/alpine3.24-extra/amd64/Dockerfile) | Alpine 3.24
+11.0.0-alpine3.25-extra-amd64, 11.0-alpine3.25-extra-amd64, 11.0.0-alpine3.25-extra, 11.0-alpine3.25-extra | [Dockerfile](src/runtime-deps/11.0/alpine3.25-extra/amd64/Dockerfile) | Alpine 3.25
 11.0.0-azurelinux3.0-amd64, 11.0-azurelinux3.0-amd64, 11.0.0-azurelinux3.0, 11.0-azurelinux3.0 | [Dockerfile](src/runtime-deps/11.0/azurelinux3.0/amd64/Dockerfile) | Azure Linux 3.0
 11.0.0-azurelinux3.0-distroless-amd64, 11.0-azurelinux3.0-distroless-amd64, 11.0.0-azurelinux3.0-distroless, 11.0-azurelinux3.0-distroless | [Dockerfile](src/runtime-deps/11.0/azurelinux3.0-distroless/amd64/Dockerfile) | Azure Linux 3.0
 11.0.0-azurelinux3.0-distroless-extra-amd64, 11.0-azurelinux3.0-distroless-extra-amd64, 11.0.0-azurelinux3.0-distroless-extra, 11.0-azurelinux3.0-distroless-extra | [Dockerfile](src/runtime-deps/11.0/azurelinux3.0-distroless-extra/amd64/Dockerfile) | Azure Linux 3.0
@@ -79,7 +81,9 @@ Tags | Dockerfile | OS Version
 10.0.15-resolute-chiseled-amd64, 10.0-resolute-chiseled-amd64, 10.0.15-resolute-chiseled, 10.0-resolute-chiseled | [Dockerfile](src/runtime-deps/10.0/resolute-chiseled/amd64/Dockerfile) | Ubuntu 26.04
 10.0.15-resolute-chiseled-extra-amd64, 10.0-resolute-chiseled-extra-amd64, 10.0.15-resolute-chiseled-extra, 10.0-resolute-chiseled-extra | [Dockerfile](src/runtime-deps/10.0/resolute-chiseled-extra/amd64/Dockerfile) | Ubuntu 26.04
 10.0.15-alpine3.24-amd64, 10.0-alpine3.24-amd64, 10.0-alpine-amd64, 10.0.15-alpine3.24, 10.0-alpine3.24, 10.0-alpine | [Dockerfile](src/runtime-deps/10.0/alpine3.24/amd64/Dockerfile) | Alpine 3.24
+10.0.15-alpine3.25-amd64, 10.0-alpine3.25-amd64, 10.0.15-alpine3.25, 10.0-alpine3.25 | [Dockerfile](src/runtime-deps/10.0/alpine3.25/amd64/Dockerfile) | Alpine 3.25
 10.0.15-alpine3.24-extra-amd64, 10.0-alpine3.24-extra-amd64, 10.0-alpine-extra-amd64, 10.0.15-alpine3.24-extra, 10.0-alpine3.24-extra, 10.0-alpine-extra | [Dockerfile](src/runtime-deps/10.0/alpine3.24-extra/amd64/Dockerfile) | Alpine 3.24
+10.0.15-alpine3.25-extra-amd64, 10.0-alpine3.25-extra-amd64, 10.0.15-alpine3.25-extra, 10.0-alpine3.25-extra | [Dockerfile](src/runtime-deps/10.0/alpine3.25-extra/amd64/Dockerfile) | Alpine 3.25
 10.0.15-azurelinux3.0-amd64, 10.0-azurelinux3.0-amd64, 10.0.15-azurelinux3.0, 10.0-azurelinux3.0 | [Dockerfile](src/runtime-deps/10.0/azurelinux3.0/amd64/Dockerfile) | Azure Linux 3.0
 10.0.15-azurelinux3.0-distroless-amd64, 10.0-azurelinux3.0-distroless-amd64, 10.0.15-azurelinux3.0-distroless, 10.0-azurelinux3.0-distroless | [Dockerfile](src/runtime-deps/10.0/azurelinux3.0-distroless/amd64/Dockerfile) | Azure Linux 3.0
 10.0.15-azurelinux3.0-distroless-extra-amd64, 10.0-azurelinux3.0-distroless-extra-amd64, 10.0.15-azurelinux3.0-distroless-extra, 10.0-azurelinux3.0-distroless-extra | [Dockerfile](src/runtime-deps/10.0/azurelinux3.0-distroless-extra/amd64/Dockerfile) | Azure Linux 3.0
@@ -95,7 +99,9 @@ Tags | Dockerfile | OS Version
 11.0.0-resolute-chiseled-arm64v8, 11.0-resolute-chiseled-arm64v8, 11.0.0-resolute-chiseled, 11.0-resolute-chiseled | [Dockerfile](src/runtime-deps/11.0/resolute-chiseled/arm64v8/Dockerfile) | Ubuntu 26.04
 11.0.0-resolute-chiseled-extra-arm64v8, 11.0-resolute-chiseled-extra-arm64v8, 11.0.0-resolute-chiseled-extra, 11.0-resolute-chiseled-extra | [Dockerfile](src/runtime-deps/11.0/resolute-chiseled-extra/arm64v8/Dockerfile) | Ubuntu 26.04
 11.0.0-alpine3.24-arm64v8, 11.0-alpine3.24-arm64v8, 11.0-alpine-arm64v8, 11.0.0-alpine3.24, 11.0-alpine3.24, 11.0-alpine | [Dockerfile](src/runtime-deps/11.0/alpine3.24/arm64v8/Dockerfile) | Alpine 3.24
+11.0.0-alpine3.25-arm64v8, 11.0-alpine3.25-arm64v8, 11.0.0-alpine3.25, 11.0-alpine3.25 | [Dockerfile](src/runtime-deps/11.0/alpine3.25/arm64v8/Dockerfile) | Alpine 3.25
 11.0.0-alpine3.24-extra-arm64v8, 11.0-alpine3.24-extra-arm64v8, 11.0-alpine-extra-arm64v8, 11.0.0-alpine3.24-extra, 11.0-alpine3.24-extra, 11.0-alpine-extra | [Dockerfile](src/runtime-deps/11.0/alpine3.24-extra/arm64v8/Dockerfile) | Alpine 3.24
+11.0.0-alpine3.25-extra-arm64v8, 11.0-alpine3.25-extra-arm64v8, 11.0.0-alpine3.25-extra, 11.0-alpine3.25-extra | [Dockerfile](src/runtime-deps/11.0/alpine3.25-extra/arm64v8/Dockerfile) | Alpine 3.25
 11.0.0-azurelinux3.0-arm64v8, 11.0-azurelinux3.0-arm64v8, 11.0.0-azurelinux3.0, 11.0-azurelinux3.0 | [Dockerfile](src/runtime-deps/11.0/azurelinux3.0/arm64v8/Dockerfile) | Azure Linux 3.0
 11.0.0-azurelinux3.0-distroless-arm64v8, 11.0-azurelinux3.0-distroless-arm64v8, 11.0.0-azurelinux3.0-distroless, 11.0-azurelinux3.0-distroless | [Dockerfile](src/runtime-deps/11.0/azurelinux3.0-distroless/arm64v8/Dockerfile) | Azure Linux 3.0
 11.0.0-azurelinux3.0-distroless-extra-arm64v8, 11.0-azurelinux3.0-distroless-extra-arm64v8, 11.0.0-azurelinux3.0-distroless-extra, 11.0-azurelinux3.0-distroless-extra | [Dockerfile](src/runtime-deps/11.0/azurelinux3.0-distroless-extra/arm64v8/Dockerfile) | Azure Linux 3.0
@@ -109,7 +115,9 @@ Tags | Dockerfile | OS Version
 10.0.15-resolute-chiseled-arm64v8, 10.0-resolute-chiseled-arm64v8, 10.0.15-resolute-chiseled, 10.0-resolute-chiseled | [Dockerfile](src/runtime-deps/10.0/resolute-chiseled/arm64v8/Dockerfile) | Ubuntu 26.04
 10.0.15-resolute-chiseled-extra-arm64v8, 10.0-resolute-chiseled-extra-arm64v8, 10.0.15-resolute-chiseled-extra, 10.0-resolute-chiseled-extra | [Dockerfile](src/runtime-deps/10.0/resolute-chiseled-extra/arm64v8/Dockerfile) | Ubuntu 26.04
 10.0.15-alpine3.24-arm64v8, 10.0-alpine3.24-arm64v8, 10.0-alpine-arm64v8, 10.0.15-alpine3.24, 10.0-alpine3.24, 10.0-alpine | [Dockerfile](src/runtime-deps/10.0/alpine3.24/arm64v8/Dockerfile) | Alpine 3.24
+10.0.15-alpine3.25-arm64v8, 10.0-alpine3.25-arm64v8, 10.0.15-alpine3.25, 10.0-alpine3.25 | [Dockerfile](src/runtime-deps/10.0/alpine3.25/arm64v8/Dockerfile) | Alpine 3.25
 10.0.15-alpine3.24-extra-arm64v8, 10.0-alpine3.24-extra-arm64v8, 10.0-alpine-extra-arm64v8, 10.0.15-alpine3.24-extra, 10.0-alpine3.24-extra, 10.0-alpine-extra | [Dockerfile](src/runtime-deps/10.0/alpine3.24-extra/arm64v8/Dockerfile) | Alpine 3.24
+10.0.15-alpine3.25-extra-arm64v8, 10.0-alpine3.25-extra-arm64v8, 10.0.15-alpine3.25-extra, 10.0-alpine3.25-extra | [Dockerfile](src/runtime-deps/10.0/alpine3.25-extra/arm64v8/Dockerfile) | Alpine 3.25
 10.0.15-azurelinux3.0-arm64v8, 10.0-azurelinux3.0-arm64v8, 10.0.15-azurelinux3.0, 10.0-azurelinux3.0 | [Dockerfile](src/runtime-deps/10.0/azurelinux3.0/arm64v8/Dockerfile) | Azure Linux 3.0
 10.0.15-azurelinux3.0-distroless-arm64v8, 10.0-azurelinux3.0-distroless-arm64v8, 10.0.15-azurelinux3.0-distroless, 10.0-azurelinux3.0-distroless | [Dockerfile](src/runtime-deps/10.0/azurelinux3.0-distroless/arm64v8/Dockerfile) | Azure Linux 3.0
 10.0.15-azurelinux3.0-distroless-extra-arm64v8, 10.0-azurelinux3.0-distroless-extra-arm64v8, 10.0.15-azurelinux3.0-distroless-extra, 10.0-azurelinux3.0-distroless-extra | [Dockerfile](src/runtime-deps/10.0/azurelinux3.0-distroless-extra/arm64v8/Dockerfile) | Azure Linux 3.0
@@ -125,7 +133,9 @@ Tags | Dockerfile | OS Version
 11.0.0-resolute-chiseled-arm32v7, 11.0-resolute-chiseled-arm32v7, 11.0.0-resolute-chiseled, 11.0-resolute-chiseled | [Dockerfile](src/runtime-deps/11.0/resolute-chiseled/arm32v7/Dockerfile) | Ubuntu 26.04
 11.0.0-resolute-chiseled-extra-arm32v7, 11.0-resolute-chiseled-extra-arm32v7, 11.0.0-resolute-chiseled-extra, 11.0-resolute-chiseled-extra | [Dockerfile](src/runtime-deps/11.0/resolute-chiseled-extra/arm32v7/Dockerfile) | Ubuntu 26.04
 11.0.0-alpine3.24-arm32v7, 11.0-alpine3.24-arm32v7, 11.0-alpine-arm32v7, 11.0.0-alpine3.24, 11.0-alpine3.24, 11.0-alpine | [Dockerfile](src/runtime-deps/11.0/alpine3.24/arm32v7/Dockerfile) | Alpine 3.24
+11.0.0-alpine3.25-arm32v7, 11.0-alpine3.25-arm32v7, 11.0.0-alpine3.25, 11.0-alpine3.25 | [Dockerfile](src/runtime-deps/11.0/alpine3.25/arm32v7/Dockerfile) | Alpine 3.25
 11.0.0-alpine3.24-extra-arm32v7, 11.0-alpine3.24-extra-arm32v7, 11.0-alpine-extra-arm32v7, 11.0.0-alpine3.24-extra, 11.0-alpine3.24-extra, 11.0-alpine-extra | [Dockerfile](src/runtime-deps/11.0/alpine3.24-extra/arm32v7/Dockerfile) | Alpine 3.24
+11.0.0-alpine3.25-extra-arm32v7, 11.0-alpine3.25-extra-arm32v7, 11.0.0-alpine3.25-extra, 11.0-alpine3.25-extra | [Dockerfile](src/runtime-deps/11.0/alpine3.25-extra/arm32v7/Dockerfile) | Alpine 3.25
 10.0.15-noble-arm32v7, 10.0-noble-arm32v7, 10.0.15-noble, 10.0-noble, 10.0.15, 10.0 | [Dockerfile](src/runtime-deps/10.0/noble/arm32v7/Dockerfile) | Ubuntu 24.04
 10.0.15-noble-chiseled-arm32v7, 10.0-noble-chiseled-arm32v7, 10.0.15-noble-chiseled, 10.0-noble-chiseled | [Dockerfile](src/runtime-deps/10.0/noble-chiseled/arm32v7/Dockerfile) | Ubuntu 24.04
 10.0.15-noble-chiseled-extra-arm32v7, 10.0-noble-chiseled-extra-arm32v7, 10.0.15-noble-chiseled-extra, 10.0-noble-chiseled-extra | [Dockerfile](src/runtime-deps/10.0/noble-chiseled-extra/arm32v7/Dockerfile) | Ubuntu 24.04
@@ -133,7 +143,9 @@ Tags | Dockerfile | OS Version
 10.0.15-resolute-chiseled-arm32v7, 10.0-resolute-chiseled-arm32v7, 10.0.15-resolute-chiseled, 10.0-resolute-chiseled | [Dockerfile](src/runtime-deps/10.0/resolute-chiseled/arm32v7/Dockerfile) | Ubuntu 26.04
 10.0.15-resolute-chiseled-extra-arm32v7, 10.0-resolute-chiseled-extra-arm32v7, 10.0.15-resolute-chiseled-extra, 10.0-resolute-chiseled-extra | [Dockerfile](src/runtime-deps/10.0/resolute-chiseled-extra/arm32v7/Dockerfile) | Ubuntu 26.04
 10.0.15-alpine3.24-arm32v7, 10.0-alpine3.24-arm32v7, 10.0-alpine-arm32v7, 10.0.15-alpine3.24, 10.0-alpine3.24, 10.0-alpine | [Dockerfile](src/runtime-deps/10.0/alpine3.24/arm32v7/Dockerfile) | Alpine 3.24
+10.0.15-alpine3.25-arm32v7, 10.0-alpine3.25-arm32v7, 10.0.15-alpine3.25, 10.0-alpine3.25 | [Dockerfile](src/runtime-deps/10.0/alpine3.25/arm32v7/Dockerfile) | Alpine 3.25
 10.0.15-alpine3.24-extra-arm32v7, 10.0-alpine3.24-extra-arm32v7, 10.0-alpine-extra-arm32v7, 10.0.15-alpine3.24-extra, 10.0-alpine3.24-extra, 10.0-alpine-extra | [Dockerfile](src/runtime-deps/10.0/alpine3.24-extra/arm32v7/Dockerfile) | Alpine 3.24
+10.0.15-alpine3.25-extra-arm32v7, 10.0-alpine3.25-extra-arm32v7, 10.0.15-alpine3.25-extra, 10.0-alpine3.25-extra | [Dockerfile](src/runtime-deps/10.0/alpine3.25-extra/arm32v7/Dockerfile) | Alpine 3.25
 
 <!--End of generated tags-->
 

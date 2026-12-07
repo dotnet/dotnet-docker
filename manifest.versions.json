@@ -80,6 +80,7 @@
     "libicu|resolute": "78",
 
     "libssl|alpine3.24": "3",
+    "libssl|alpine3.25": "3",
     "libssl|noble": "3t64",
     "libssl|resolute": "3t64",
 
