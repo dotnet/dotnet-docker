@@ -72,7 +72,9 @@ Tags | Dockerfile | OS Version
 11.0.100-resolute-amd64, 11.0-resolute-amd64, 11.0.100-resolute, 11.0-resolute, 11.0.100, 11.0, latest | [Dockerfile](src/sdk/11.0/resolute/amd64/Dockerfile) | Ubuntu 26.04
 11.0.100-resolute-aot-amd64, 11.0-resolute-aot-amd64, 11.0.100-resolute-aot, 11.0-resolute-aot, 11.0.100-aot, 11.0-aot | [Dockerfile](src/sdk/11.0/resolute-aot/amd64/Dockerfile) | Ubuntu 26.04
 11.0.100-alpine3.24-amd64, 11.0-alpine3.24-amd64, 11.0-alpine-amd64, 11.0.100-alpine3.24, 11.0-alpine3.24, 11.0-alpine | [Dockerfile](src/sdk/11.0/alpine3.24/amd64/Dockerfile) | Alpine 3.24
+11.0.100-alpine3.25-amd64, 11.0-alpine3.25-amd64, 11.0.100-alpine3.25, 11.0-alpine3.25 | [Dockerfile](src/sdk/11.0/alpine3.25/amd64/Dockerfile) | Alpine 3.25
 11.0.100-alpine3.24-aot-amd64, 11.0-alpine3.24-aot-amd64, 11.0-alpine-aot-amd64, 11.0.100-alpine3.24-aot, 11.0-alpine3.24-aot, 11.0-alpine-aot | [Dockerfile](src/sdk/11.0/alpine3.24-aot/amd64/Dockerfile) | Alpine 3.24
+11.0.100-alpine3.25-aot-amd64, 11.0-alpine3.25-aot-amd64, 11.0.100-alpine3.25-aot, 11.0-alpine3.25-aot | [Dockerfile](src/sdk/11.0/alpine3.25-aot/amd64/Dockerfile) | Alpine 3.25
 11.0.100-azurelinux3.0-amd64, 11.0-azurelinux3.0-amd64, 11.0.100-azurelinux3.0, 11.0-azurelinux3.0 | [Dockerfile](src/sdk/11.0/azurelinux3.0/amd64/Dockerfile) | Azure Linux 3.0
 11.0.100-azurelinux3.0-aot-amd64, 11.0-azurelinux3.0-aot-amd64, 11.0.100-azurelinux3.0-aot, 11.0-azurelinux3.0-aot | [Dockerfile](src/sdk/11.0/azurelinux3.0-aot/amd64/Dockerfile) | Azure Linux 3.0
 11.0.100-azurelinux4.0-amd64, 11.0-azurelinux4.0-amd64, 11.0.100-azurelinux4.0, 11.0-azurelinux4.0 | [Dockerfile](src/sdk/11.0/azurelinux4.0/amd64/Dockerfile) | Azure Linux 4.0
@@ -82,7 +84,9 @@ Tags | Dockerfile | OS Version
 10.0.404-resolute-amd64, 10.0-resolute-amd64, 10.0.404-resolute, 10.0-resolute | [Dockerfile](src/sdk/10.0/resolute/amd64/Dockerfile) | Ubuntu 26.04
 10.0.404-resolute-aot-amd64, 10.0-resolute-aot-amd64, 10.0.404-resolute-aot, 10.0-resolute-aot | [Dockerfile](src/sdk/10.0/resolute-aot/amd64/Dockerfile) | Ubuntu 26.04
 10.0.404-alpine3.24-amd64, 10.0-alpine3.24-amd64, 10.0-alpine-amd64, 10.0.404-alpine3.24, 10.0-alpine3.24, 10.0-alpine | [Dockerfile](src/sdk/10.0/alpine3.24/amd64/Dockerfile) | Alpine 3.24
+10.0.404-alpine3.25-amd64, 10.0-alpine3.25-amd64, 10.0.404-alpine3.25, 10.0-alpine3.25 | [Dockerfile](src/sdk/10.0/alpine3.25/amd64/Dockerfile) | Alpine 3.25
 10.0.404-alpine3.24-aot-amd64, 10.0-alpine3.24-aot-amd64, 10.0-alpine-aot-amd64, 10.0.404-alpine3.24-aot, 10.0-alpine3.24-aot, 10.0-alpine-aot | [Dockerfile](src/sdk/10.0/alpine3.24-aot/amd64/Dockerfile) | Alpine 3.24
+10.0.404-alpine3.25-aot-amd64, 10.0-alpine3.25-aot-amd64, 10.0.404-alpine3.25-aot, 10.0-alpine3.25-aot | [Dockerfile](src/sdk/10.0/alpine3.25-aot/amd64/Dockerfile) | Alpine 3.25
 10.0.404-azurelinux3.0-amd64, 10.0-azurelinux3.0-amd64, 10.0.404-azurelinux3.0, 10.0-azurelinux3.0 | [Dockerfile](src/sdk/10.0/azurelinux3.0/amd64/Dockerfile) | Azure Linux 3.0
 10.0.404-azurelinux3.0-aot-amd64, 10.0-azurelinux3.0-aot-amd64, 10.0.404-azurelinux3.0-aot, 10.0-azurelinux3.0-aot | [Dockerfile](src/sdk/10.0/azurelinux3.0-aot/amd64/Dockerfile) | Azure Linux 3.0
 10.0.404-azurelinux4.0-amd64, 10.0-azurelinux4.0-amd64, 10.0.404-azurelinux4.0, 10.0-azurelinux4.0 | [Dockerfile](src/sdk/10.0/azurelinux4.0/amd64/Dockerfile) | Azure Linux 4.0
@@ -95,7 +99,9 @@ Tags | Dockerfile | OS Version
 11.0.100-resolute-arm64v8, 11.0-resolute-arm64v8, 11.0.100-resolute, 11.0-resolute, 11.0.100, 11.0, latest | [Dockerfile](src/sdk/11.0/resolute/arm64v8/Dockerfile) | Ubuntu 26.04
 11.0.100-resolute-aot-arm64v8, 11.0-resolute-aot-arm64v8, 11.0.100-resolute-aot, 11.0-resolute-aot, 11.0.100-aot, 11.0-aot | [Dockerfile](src/sdk/11.0/resolute-aot/arm64v8/Dockerfile) | Ubuntu 26.04
 11.0.100-alpine3.24-arm64v8, 11.0-alpine3.24-arm64v8, 11.0-alpine-arm64v8, 11.0.100-alpine3.24, 11.0-alpine3.24, 11.0-alpine | [Dockerfile](src/sdk/11.0/alpine3.24/arm64v8/Dockerfile) | Alpine 3.24
+11.0.100-alpine3.25-arm64v8, 11.0-alpine3.25-arm64v8, 11.0.100-alpine3.25, 11.0-alpine3.25 | [Dockerfile](src/sdk/11.0/alpine3.25/arm64v8/Dockerfile) | Alpine 3.25
 11.0.100-alpine3.24-aot-arm64v8, 11.0-alpine3.24-aot-arm64v8, 11.0-alpine-aot-arm64v8, 11.0.100-alpine3.24-aot, 11.0-alpine3.24-aot, 11.0-alpine-aot | [Dockerfile](src/sdk/11.0/alpine3.24-aot/arm64v8/Dockerfile) | Alpine 3.24
+11.0.100-alpine3.25-aot-arm64v8, 11.0-alpine3.25-aot-arm64v8, 11.0.100-alpine3.25-aot, 11.0-alpine3.25-aot | [Dockerfile](src/sdk/11.0/alpine3.25-aot/arm64v8/Dockerfile) | Alpine 3.25
 11.0.100-azurelinux3.0-arm64v8, 11.0-azurelinux3.0-arm64v8, 11.0.100-azurelinux3.0, 11.0-azurelinux3.0 | [Dockerfile](src/sdk/11.0/azurelinux3.0/arm64v8/Dockerfile) | Azure Linux 3.0
 11.0.100-azurelinux3.0-aot-arm64v8, 11.0-azurelinux3.0-aot-arm64v8, 11.0.100-azurelinux3.0-aot, 11.0-azurelinux3.0-aot | [Dockerfile](src/sdk/11.0/azurelinux3.0-aot/arm64v8/Dockerfile) | Azure Linux 3.0
 11.0.100-azurelinux4.0-arm64v8, 11.0-azurelinux4.0-arm64v8, 11.0.100-azurelinux4.0, 11.0-azurelinux4.0 | [Dockerfile](src/sdk/11.0/azurelinux4.0/arm64v8/Dockerfile) | Azure Linux 4.0
@@ -105,7 +111,9 @@ Tags | Dockerfile | OS Version
 10.0.404-resolute-arm64v8, 10.0-resolute-arm64v8, 10.0.404-resolute, 10.0-resolute | [Dockerfile](src/sdk/10.0/resolute/arm64v8/Dockerfile) | Ubuntu 26.04
 10.0.404-resolute-aot-arm64v8, 10.0-resolute-aot-arm64v8, 10.0.404-resolute-aot, 10.0-resolute-aot | [Dockerfile](src/sdk/10.0/resolute-aot/arm64v8/Dockerfile) | Ubuntu 26.04
 10.0.404-alpine3.24-arm64v8, 10.0-alpine3.24-arm64v8, 10.0-alpine-arm64v8, 10.0.404-alpine3.24, 10.0-alpine3.24, 10.0-alpine | [Dockerfile](src/sdk/10.0/alpine3.24/arm64v8/Dockerfile) | Alpine 3.24
+10.0.404-alpine3.25-arm64v8, 10.0-alpine3.25-arm64v8, 10.0.404-alpine3.25, 10.0-alpine3.25 | [Dockerfile](src/sdk/10.0/alpine3.25/arm64v8/Dockerfile) | Alpine 3.25
 10.0.404-alpine3.24-aot-arm64v8, 10.0-alpine3.24-aot-arm64v8, 10.0-alpine-aot-arm64v8, 10.0.404-alpine3.24-aot, 10.0-alpine3.24-aot, 10.0-alpine-aot | [Dockerfile](src/sdk/10.0/alpine3.24-aot/arm64v8/Dockerfile) | Alpine 3.24
+10.0.404-alpine3.25-aot-arm64v8, 10.0-alpine3.25-aot-arm64v8, 10.0.404-alpine3.25-aot, 10.0-alpine3.25-aot | [Dockerfile](src/sdk/10.0/alpine3.25-aot/arm64v8/Dockerfile) | Alpine 3.25
 10.0.404-azurelinux3.0-arm64v8, 10.0-azurelinux3.0-arm64v8, 10.0.404-azurelinux3.0, 10.0-azurelinux3.0 | [Dockerfile](src/sdk/10.0/azurelinux3.0/arm64v8/Dockerfile) | Azure Linux 3.0
 10.0.404-azurelinux3.0-aot-arm64v8, 10.0-azurelinux3.0-aot-arm64v8, 10.0.404-azurelinux3.0-aot, 10.0-azurelinux3.0-aot | [Dockerfile](src/sdk/10.0/azurelinux3.0-aot/arm64v8/Dockerfile) | Azure Linux 3.0
 10.0.404-azurelinux4.0-arm64v8, 10.0-azurelinux4.0-arm64v8, 10.0.404-azurelinux4.0, 10.0-azurelinux4.0 | [Dockerfile](src/sdk/10.0/azurelinux4.0/arm64v8/Dockerfile) | Azure Linux 4.0
@@ -117,9 +125,11 @@ Tags | Dockerfile | OS Version
 ---- | ---------- | ----------
 11.0.100-resolute-arm32v7, 11.0-resolute-arm32v7, 11.0.100-resolute, 11.0-resolute, 11.0.100, 11.0, latest | [Dockerfile](src/sdk/11.0/resolute/arm32v7/Dockerfile) | Ubuntu 26.04
 11.0.100-alpine3.24-arm32v7, 11.0-alpine3.24-arm32v7, 11.0-alpine-arm32v7, 11.0.100-alpine3.24, 11.0-alpine3.24, 11.0-alpine | [Dockerfile](src/sdk/11.0/alpine3.24/arm32v7/Dockerfile) | Alpine 3.24
+11.0.100-alpine3.25-arm32v7, 11.0-alpine3.25-arm32v7, 11.0.100-alpine3.25, 11.0-alpine3.25 | [Dockerfile](src/sdk/11.0/alpine3.25/arm32v7/Dockerfile) | Alpine 3.25
 10.0.404-noble-arm32v7, 10.0-noble-arm32v7, 10.0.404-noble, 10.0-noble, 10.0.404, 10.0 | [Dockerfile](src/sdk/10.0/noble/arm32v7/Dockerfile) | Ubuntu 24.04
 10.0.404-resolute-arm32v7, 10.0-resolute-arm32v7, 10.0.404-resolute, 10.0-resolute | [Dockerfile](src/sdk/10.0/resolute/arm32v7/Dockerfile) | Ubuntu 26.04
 10.0.404-alpine3.24-arm32v7, 10.0-alpine3.24-arm32v7, 10.0-alpine-arm32v7, 10.0.404-alpine3.24, 10.0-alpine3.24, 10.0-alpine | [Dockerfile](src/sdk/10.0/alpine3.24/arm32v7/Dockerfile) | Alpine 3.24
+10.0.404-alpine3.25-arm32v7, 10.0-alpine3.25-arm32v7, 10.0.404-alpine3.25, 10.0-alpine3.25 | [Dockerfile](src/sdk/10.0/alpine3.25/arm32v7/Dockerfile) | Alpine 3.25
 
 ### Windows amd64 Tags
 
