@@ -17,7 +17,7 @@ We offer distroless .NET images for two operating systems: [Ubuntu Chiseled](./u
 - [`mcr.microsoft.com/dotnet/aspnet`](../README.aspnet.md)
 - [`mcr.microsoft.com/dotnet/runtime-deps`](../README.runtime-deps.md) (for self-contained or AOT apps)
 
-We’re not offering distroless SDK images at the moment as there hasn't been a strong need for one, and because they may be difficult to use to use for some scenarios due to the lack of a shell.
+We’re not offering distroless SDK images at the moment as there hasn't been a strong need for one, and because they may be difficult to use for some scenarios due to the lack of a shell.
 You can use the existing SDK images to build your apps to run on distroless base images.
 If you have a compelling use case for a distroless SDK image, please leave a comment on [this issue](https://github.com/dotnet/dotnet-docker/issues/4942) and we’ll be happy to reconsider.
 
@@ -37,9 +37,9 @@ You can use this in place of the default distroless images by appending the `-ex
 
 **Azure Linux**:
 
-- `mcr.microsoft.com/dotnet/runtime-deps:10.0-azurelinux3.0-extra`
-- `mcr.microsoft.com/dotnet/runtime:10.0-azurelinux3.0-extra`
-- `mcr.microsoft.com/dotnet/aspnet:10.0-azurelinux3.0-extra`
+- `mcr.microsoft.com/dotnet/runtime-deps:10.0-azurelinux3.0-distroless-extra`
+- `mcr.microsoft.com/dotnet/runtime:10.0-azurelinux3.0-distroless-extra`
+- `mcr.microsoft.com/dotnet/aspnet:10.0-azurelinux3.0-distroless-extra`
 
 See the [Image Variants documentation](./image-variants.md) for more info.
 
@@ -96,13 +96,13 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS build
 # FROM mcr.microsoft.com/dotnet/sdk:10.0-azurelinux3.0 AS build
 ...
 RUN wget -O somefile.tar.gz <URL> \
-    && tar -oxzf aspnetcore.tar.gz -C /somefile-extracted
+    && tar -oxzf somefile.tar.gz -C /somefile-extracted
 ...
 
 # final stage/image
 FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-noble-chiseled
 # OR
-# FROM mcr.microsoft.com/dotnet/sdk:10.0-azurelinux3.0-distroless AS build
+# FROM mcr.microsoft.com/dotnet/runtime-deps:10.0-azurelinux3.0-distroless
 ...
 COPY --from=build /somefile-extracted .
 ...
