@@ -15,9 +15,9 @@ RUN dotnet_sdk_version=11.0.101 \
         dotnet-sdk-$dotnet_sdk_version-linux-musl-x64.tar.gz.sha512
 
 # Download PowerShell
-RUN powershell_version=7.7.0 \
+RUN powershell_version=7.7.1 \
     && wget --output-document PowerShell.Linux.Alpine.$powershell_version.nupkg https://powershellinfraartifacts-gkhedzdeaghdezhr.z01.azurefd.net/tool/$powershell_version/PowerShell.Linux.Alpine.$powershell_version.nupkg \
-    && powershell_sha256='cb0bf14b267ea177e78458a09c3c0c5ce8af8fb0a9c55bf1b11f873ac40e1930' \
+    && powershell_sha256='7b51dd10aa7ef2c654dc3d1a96bb1619585362f6558dba94e0ea928dcf80e891' \
     && echo "$powershell_sha256  PowerShell.Linux.Alpine.$powershell_version.nupkg" | sha256sum -c -
 
 
@@ -52,14 +52,14 @@ RUN apk add --upgrade --no-cache \
 
 COPY --from=installer ["/dotnet", "/usr/share/dotnet"]
 
-COPY --from=installer ["/PowerShell.Linux.Alpine.7.7.0.nupkg", "/"]
+COPY --from=installer ["/PowerShell.Linux.Alpine.7.7.1.nupkg", "/"]
 
 RUN ln -s /usr/share/dotnet/dnx /usr/bin/dnx \
     # Trigger first run experience by running arbitrary cmd
     && dotnet help
 
 # Install PowerShell global tool
-RUN powershell_version=7.7.0 \
+RUN powershell_version=7.7.1 \
     && mkdir --parents /usr/share/powershell \
     && dotnet tool install --add-source / --tool-path /usr/share/powershell --version $powershell_version PowerShell.Linux.Alpine \
     && dotnet nuget locals all --clear \
