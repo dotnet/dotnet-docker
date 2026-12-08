@@ -20,7 +20,7 @@ param(
     [string]
     $InstallPath,
     [string]
-    $Channel = "10.0"
+    $Channel = "11.0"
 )
 
 Set-StrictMode -Version Latest
