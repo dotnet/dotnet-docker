@@ -15,9 +15,9 @@ RUN dotnet_sdk_version=10.0.405 \
         dotnet-sdk-$dotnet_sdk_version-linux-arm.tar.gz.sha512
 
 # Download PowerShell
-RUN powershell_version=7.6.10 \
+RUN powershell_version=7.6.11 \
     && curl --fail --show-error --location --output PowerShell.Linux.arm32.$powershell_version.nupkg https://powershellinfraartifacts-gkhedzdeaghdezhr.z01.azurefd.net/tool/$powershell_version/PowerShell.Linux.arm32.$powershell_version.nupkg \
-    && powershell_sha256='3161e48b7348c47233832674732ac4ef7d99b377718c32f269996b0f10f583bc' \
+    && powershell_sha256='3b268cd6dfb38f9cf8c141ab6bc879403a67c3f63f276f2b58ecaee3f7040b27' \
     && echo "$powershell_sha256  PowerShell.Linux.arm32.$powershell_version.nupkg" | sha256sum -c -
 
 
@@ -50,14 +50,14 @@ RUN apt-get update \
 
 COPY --from=installer ["/dotnet", "/usr/share/dotnet"]
 
-COPY --from=installer ["/PowerShell.Linux.arm32.7.6.10.nupkg", "/"]
+COPY --from=installer ["/PowerShell.Linux.arm32.7.6.11.nupkg", "/"]
 
 RUN ln -s /usr/share/dotnet/dnx /usr/bin/dnx \
     # Trigger first run experience by running arbitrary cmd
     && dotnet help
 
 # Install PowerShell global tool
-RUN powershell_version=7.6.10 \
+RUN powershell_version=7.6.11 \
     && mkdir --parents /usr/share/powershell \
     && dotnet tool install --add-source / --tool-path /usr/share/powershell --version $powershell_version PowerShell.Linux.arm32 \
     && dotnet nuget locals all --clear \

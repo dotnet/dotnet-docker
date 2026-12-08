@@ -19,9 +19,9 @@ RUN dotnet_sdk_version=10.0.405 \
         dotnet-sdk-$dotnet_sdk_version-linux-x64.tar.gz.sha512
 
 # Download PowerShell
-RUN powershell_version=7.6.10 \
+RUN powershell_version=7.6.11 \
     && curl --fail --show-error --location --output PowerShell.Linux.x64.$powershell_version.nupkg https://powershellinfraartifacts-gkhedzdeaghdezhr.z01.azurefd.net/tool/$powershell_version/PowerShell.Linux.x64.$powershell_version.nupkg \
-    && powershell_sha256='75487af393c488c4543c2158f3cfccf9861f5e0cd2d8a8cfd4b0e4e68022ba4d' \
+    && powershell_sha256='0f89d0e5f8d545d2ac56ee3bbed7536f6b267ef278d3c1b5805927e3e9b58364' \
     && echo "$powershell_sha256  PowerShell.Linux.x64.$powershell_version.nupkg" | sha256sum -c -
 
 
@@ -52,14 +52,14 @@ RUN tdnf install -y \
 
 COPY --from=installer ["/dotnet", "/usr/share/dotnet"]
 
-COPY --from=installer ["/PowerShell.Linux.x64.7.6.10.nupkg", "/"]
+COPY --from=installer ["/PowerShell.Linux.x64.7.6.11.nupkg", "/"]
 
 RUN ln -s /usr/share/dotnet/dnx /usr/bin/dnx \
     # Trigger first run experience by running arbitrary cmd
     && dotnet help
 
 # Install PowerShell global tool
-RUN powershell_version=7.6.10 \
+RUN powershell_version=7.6.11 \
     && mkdir --parents /usr/share/powershell \
     && dotnet tool install --add-source / --tool-path /usr/share/powershell --version $powershell_version PowerShell.Linux.x64 \
     && dotnet nuget locals all --clear \
