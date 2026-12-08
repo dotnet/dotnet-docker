@@ -3,14 +3,14 @@ ARG REPO=mcr.microsoft.com/dotnet/runtime-deps
 # Installer image
 FROM mcr.microsoft.com/azurelinux/core:4 AS installer
 
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         ca-certificates \
         gzip \
         tar \
     && dnf clean all
 
 # Retrieve .NET Runtime
-RUN dotnet_version=11.0.0 \
+RUN dotnet_version=11.0.1 \
     && curl --fail --show-error --location \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/Runtime/$dotnet_version/dotnet-runtime-$dotnet_version-linux-x64.tar.gz \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/Runtime/$dotnet_version/dotnet-runtime-$dotnet_version-linux-x64.tar.gz.sha512 \
@@ -26,10 +26,10 @@ RUN mkdir /dotnet-symlink \
 
 
 # .NET runtime image
-FROM $REPO:11.0.0-azurelinux4.0-distroless-amd64
+FROM $REPO:11.0.1-azurelinux4.0-distroless-amd64
 
 # .NET Runtime version
-ENV DOTNET_VERSION=11.0.0
+ENV DOTNET_VERSION=11.0.1
 
 COPY --from=installer ["/usr/share/dotnet", "/usr/share/dotnet"]
 COPY --from=installer ["/dotnet-symlink", "/usr/bin"]

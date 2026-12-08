@@ -3,14 +3,14 @@ ARG REPO=mcr.microsoft.com/dotnet/runtime-deps
 # Installer image
 FROM mcr.microsoft.com/azurelinux/core:4 AS installer
 
-RUN dnf install -y \
+RUN dnf install -y --setopt=install_weak_deps=False \
         ca-certificates \
         gzip \
         tar \
     && dnf clean all
 
 # Retrieve ASP.NET Composite Runtime
-RUN aspnetcore_version=11.0.0 \
+RUN aspnetcore_version=11.0.1 \
     && curl --fail --show-error --location \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/$aspnetcore_version/aspnetcore-runtime-composite-$aspnetcore_version-linux-arm64.tar.gz \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/aspnetcore/Runtime/$aspnetcore_version/aspnetcore-runtime-composite-$aspnetcore_version-linux-arm64.tar.gz.sha512 \
@@ -26,13 +26,13 @@ RUN mkdir /dotnet-symlink \
 
 
 # ASP.NET Composite Image
-FROM $REPO:11.0.0-azurelinux4.0-distroless-arm64v8
+FROM $REPO:11.0.1-azurelinux4.0-distroless-arm64v8
 
 ENV \
     # .NET Runtime version
-    DOTNET_VERSION=11.0.0 \
+    DOTNET_VERSION=11.0.1 \
     # ASP.NET Core version
-    ASPNET_VERSION=11.0.0
+    ASPNET_VERSION=11.0.1
 
 COPY --from=installer ["/usr/share/dotnet", "/usr/share/dotnet"]
 COPY --from=installer ["/dotnet-symlink", "/usr/bin"]

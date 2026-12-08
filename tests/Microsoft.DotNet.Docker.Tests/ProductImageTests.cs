@@ -169,14 +169,6 @@ public abstract class ProductImageTests
             return;
         }
 
-        if (imageData.OS == OS.ResoluteChiseled)
-        {
-            OutputHelper.WriteLine(
-                "Temporarily skipping installed-packages verification for Ubuntu 26.04 chiseled images."
-                + " Re-enable when images include the fix for https://github.com/canonical/rocks-toolbox/issues/52.");
-            return;
-        }
-
         IEnumerable<string> expectedPackages = GetExpectedPackages(imageData, imageRepo);
         IEnumerable<string> actualPackages = GetInstalledPackages(imageData, imageRepo, extraExcludePaths);
 
@@ -254,6 +246,24 @@ public abstract class ProductImageTests
 
     private static string[] GetDistrolessBasePackages(ProductImageData imageData) => imageData switch
     {
+        { OS: { Family: OSFamily.AzureLinux, Version: "4.0" } } =>
+            [
+                // On arm64, libsymcrypt.so lacks the ELF .note.package metadata that Syft uses to
+                // detect packages in images without an RPM database, so SymCrypt is not reported.
+                .. imageData.Arch == Arch.Arm64 ? Array.Empty<string>() : ["SymCrypt"],
+                "SymCrypt-OpenSSL",
+                "azurelinux-gpg-keys",
+                "azurelinux-release",
+                "azurelinux-release-common",
+                "azurelinux-release-identity-basic",
+                "azurelinux-repos",
+                "filesystem",
+                "glibc-common",
+                "glibc-minimal-langpack",
+                "gpg-pubkey",
+                "setup",
+                "zlib-ng"
+            ],
         { OS.Family: OSFamily.AzureLinux } =>
             [
                     "SymCrypt",
@@ -273,6 +283,21 @@ public abstract class ProductImageTests
 
     private static IEnumerable<string> GetRuntimeDepsPackages(ProductImageData imageData) => imageData switch
     {
+        { OS: var os } when os == OS.AzureLinux40Distroless =>
+            [
+                "glibc",
+                "libgcc",
+                "libstdc++",
+                "openssl"
+            ],
+        { OS: { Family: OSFamily.AzureLinux, Version: "4.0" } } =>
+            [
+                "ca-certificates",
+                "glibc",
+                "libgcc",
+                "libstdc++",
+                "openssl-libs"
+            ],
         { OS.Family: OSFamily.AzureLinux } =>
             [
                 "glibc",
@@ -293,6 +318,7 @@ public abstract class ProductImageTests
                 "libzstd",
                 "libzstd1",
                 "openssl",
+                "openssl-provider-legacy",
                 "zlib",
                 "zlib1g"
             ],
@@ -345,6 +371,11 @@ public abstract class ProductImageTests
 
     private static string[] GetExtraPackages(ProductImageData imageData) => imageData switch
     {
+        { IsDistroless: true, OS: { Family: OSFamily.AzureLinux, Version: "4.0" } } =>
+            [
+                "icu",
+                "libicu"
+            ],
         { IsDistroless: true, OS.Family: OSFamily.AzureLinux } =>
             [
                     "icu",
@@ -354,12 +385,14 @@ public abstract class ProductImageTests
             [
                     "icu",
                     "libicu78",
-                    "tzdata"
+                    "tzdata",
+                    "tzdata-legacy"
                 ],
         { OS: var os } when os == OS.NobleChiseled =>
             [
                     "libicu74",
-                    "tzdata"
+                    "tzdata",
+                    "tzdata-legacy"
                 ],
         { OS.Family: OSFamily.Alpine } =>
             [

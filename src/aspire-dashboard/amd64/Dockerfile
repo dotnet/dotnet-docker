@@ -19,7 +19,7 @@ RUN dotnet_aspire_version=17.0.1-preview.1.26602.2 \
 
 
 # Aspire Dashboard image
-FROM $REPO:11.0.0-azurelinux3.0-distroless-extra-amd64
+FROM $REPO:11.0.1-azurelinux3.0-distroless-extra-amd64
 
 WORKDIR /app
 COPY --from=installer /app .
