@@ -1,6 +1,6 @@
 ARG REPO=mcr.microsoft.com/dotnet/aspnet
 # Installer image
-FROM $REPO:11.0.0-azurelinux4.0-arm64v8 AS installer
+FROM $REPO:11.0.1-azurelinux4.0-arm64v8 AS installer
 
 RUN dnf install -y --setopt=install_weak_deps=False \
         gzip \
@@ -8,7 +8,7 @@ RUN dnf install -y --setopt=install_weak_deps=False \
     && dnf clean all
 
 # Install .NET SDK
-RUN dotnet_sdk_version=11.0.100 \
+RUN dotnet_sdk_version=11.0.101 \
     && curl --fail --show-error --location \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/Sdk/$dotnet_sdk_version/dotnet-sdk-$dotnet_sdk_version-linux-arm64.tar.gz \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/Sdk/$dotnet_sdk_version/dotnet-sdk-$dotnet_sdk_version-linux-arm64.tar.gz.sha512 \
@@ -27,7 +27,7 @@ RUN powershell_version=7.7.0 \
 
 
 # .NET SDK image
-FROM $REPO:11.0.0-azurelinux4.0-arm64v8
+FROM $REPO:11.0.1-azurelinux4.0-arm64v8
 
 ENV \
     # Do not generate certificate
@@ -35,7 +35,7 @@ ENV \
     # Do not show first run text
     DOTNET_NOLOGO=true \
     # SDK version
-    DOTNET_SDK_VERSION=11.0.100 \
+    DOTNET_SDK_VERSION=11.0.101 \
     # Enable correct mode for dotnet watch (only mode supported in a container)
     DOTNET_USE_POLLING_FILE_WATCHER=true \
     # Use /tmp for private VSTest artifacts directories in containers

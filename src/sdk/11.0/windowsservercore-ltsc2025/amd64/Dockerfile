@@ -25,7 +25,7 @@ RUN powershell -Command " `
         $ProgressPreference = 'SilentlyContinue'; `
         `
         # Retrieve .NET SDK
-        $dotnet_sdk_version = '11.0.100'; `
+        $dotnet_sdk_version = '11.0.101'; `
         $dotnet_file = 'dotnet-sdk-' + $dotnet_sdk_version + '-win-x64.zip'; `
         $dotnet_sha512_file = $dotnet_file + '.sha512-bare'; `
         `
@@ -64,7 +64,7 @@ RUN powershell -Command " `
 
 
 # SDK image
-FROM $REPO:11.0.0-windowsservercore-ltsc2025
+FROM $REPO:11.0.1-windowsservercore-ltsc2025
 
 ENV `
     # Do not generate certificate
@@ -74,7 +74,7 @@ ENV `
     # Use a shared base for private, user-only VSTest artifacts directories
     VSTEST_ARTIFACTS_BASE_DIRECTORY=C:\Windows\Temp `
     # SDK version
-    DOTNET_SDK_VERSION=11.0.100 `
+    DOTNET_SDK_VERSION=11.0.101 `
     # Enable correct mode for dotnet watch (only mode supported in a container)
     DOTNET_USE_POLLING_FILE_WATCHER=true `
     # Skip extraction of XML docs - generally not useful within an image/container - helps performance
