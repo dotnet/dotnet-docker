@@ -1,5 +1,5 @@
 ARG REPO=mcr.microsoft.com/dotnet/sdk
-FROM $REPO:10.0.404-alpine3.25-amd64
+FROM $REPO:10.0.405-alpine3.25-amd64
 
 RUN apk add --upgrade --no-cache \
         build-base \

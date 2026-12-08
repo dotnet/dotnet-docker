@@ -1,7 +1,7 @@
 ARG REPO=mcr.microsoft.com/dotnet/runtime-deps
 
 # Installer image
-FROM $REPO:10.0.15-azurelinux4.0-amd64 AS installer
+FROM $REPO:10.0.16-azurelinux4.0-amd64 AS installer
 
 RUN dnf install -y --setopt=install_weak_deps=False \
         gzip \
@@ -9,7 +9,7 @@ RUN dnf install -y --setopt=install_weak_deps=False \
     && dnf clean all
 
 # Retrieve .NET Runtime
-RUN dotnet_version=10.0.15 \
+RUN dotnet_version=10.0.16 \
     && curl --fail --show-error --location \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/Runtime/$dotnet_version/dotnet-runtime-$dotnet_version-linux-x64.tar.gz \
         --remote-name https://builds.dotnet.microsoft.com/dotnet/Runtime/$dotnet_version/dotnet-runtime-$dotnet_version-linux-x64.tar.gz.sha512 \
@@ -22,10 +22,10 @@ RUN dotnet_version=10.0.15 \
 
 
 # .NET runtime image
-FROM $REPO:10.0.15-azurelinux4.0-amd64
+FROM $REPO:10.0.16-azurelinux4.0-amd64
 
 # .NET Runtime version
-ENV DOTNET_VERSION=10.0.15
+ENV DOTNET_VERSION=10.0.16
 
 COPY --from=installer ["/dotnet", "/usr/share/dotnet"]
 
