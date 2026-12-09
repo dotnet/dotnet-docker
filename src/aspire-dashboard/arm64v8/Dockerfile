@@ -9,9 +9,9 @@ RUN tdnf install -y \
     && tdnf clean all
 
 # Retrieve Aspire Dashboard
-RUN dotnet_aspire_version=17.1.0-preview.1.26608.1 \
+RUN dotnet_aspire_version=17.1.0-preview.1.26608.3 \
     && curl --fail --show-error --location --output aspire_dashboard.zip https://ci.dot.net/public/aspire/$dotnet_aspire_version/aspire-dashboard-linux-arm64.zip \
-    && aspire_dashboard_sha512='18b4bad71d514126e1e15f0ad45dc9b41b70ce9992a669245390dbcc40bab706427b844bc8f4e8cd10b2a7e32d5f4e119c1fb89f47e1b4909debd1e1946901a1' \
+    && aspire_dashboard_sha512='382d9b7ed7045569cf4176ce315d98e2125729e26bd03a6cdb5b532e90dc1f3dfb53896ce966f71fbe512510652c2cd70e3dd54963034922bc1cfe34963f6193' \
     && echo "$aspire_dashboard_sha512  aspire_dashboard.zip" | sha512sum -c - \
     && mkdir --parents /app \
     && unzip aspire_dashboard.zip -d /app \
