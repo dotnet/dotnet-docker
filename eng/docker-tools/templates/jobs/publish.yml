@@ -106,13 +106,17 @@ jobs:
     parameters:
       displayName: Copy Images
       internalProjectName: ${{ parameters.internalProjectName }}
+      env:
+        IMAGEBUILDER_BUILD_REPO_PREFIX: ${{ parameters.publishConfig.BuildRegistry.repoPrefix }}
+        IMAGEBUILDER_BUILD_REGISTRY: ${{ parameters.publishConfig.BuildRegistry.server }}
+        IMAGEBUILDER_PUBLISH_REPO_PREFIX: ${{ parameters.publishConfig.PublishRegistry.repoPrefix }}
       args: >-
         copyAcrImages
-        '${{ parameters.publishConfig.BuildRegistry.repoPrefix }}'
-        '${{ parameters.publishConfig.BuildRegistry.server }}'
+        "$env:IMAGEBUILDER_BUILD_REPO_PREFIX"
+        "$env:IMAGEBUILDER_BUILD_REGISTRY"
         --os-type '*'
         --architecture '*'
-        --repo-prefix '${{ parameters.publishConfig.PublishRegistry.repoPrefix }}'
+        --repo-prefix "$env:IMAGEBUILDER_PUBLISH_REPO_PREFIX"
         --image-info 'imageInfo/image-info.json'
         $(dryRunArg)
         $(imageBuilder.pathArgs)
@@ -187,10 +191,12 @@ jobs:
         clientId: $(marStatus.serviceConnection.clientId)
       internalProjectName: internal
       condition: and(succeeded(), eq(variables['publishEolAnnotations'], 'true'))
+      env:
+        IMAGEBUILDER_PUBLISH_REPO_PREFIX: ${{ parameters.publishConfig.PublishRegistry.repoPrefix }}
       args: >-
         attachLifecycleMetadata unsupported
         '${{ parameters.publishConfig.PublishRegistry.server }}'
-        '${{ parameters.publishConfig.PublishRegistry.repoPrefix }}'
+        "$env:IMAGEBUILDER_PUBLISH_REPO_PREFIX"
         'imageInfo/full-image-info-orig.json'
         'imageInfo/full-image-info-new.json'
         $(eolAnnotationsWaitArg)
@@ -238,7 +244,7 @@ jobs:
       $(gitHubNotificationsRepoInfo.authArgs)
       '$(gitHubNotificationsRepoInfo.org)'
       '$(gitHubNotificationsRepoInfo.repo)'
-      --repo-prefix '${{ parameters.publishConfig.PublishRegistry.repoPrefix }}'
+      --repo-prefix "$IMAGEBUILDER_PUBLISH_REPO_PREFIX"
       --task "🟪 Copy Images"
       --task "🟪 Wait for Image Ingestion"
       --task "🟪 Publish Readmes"
@@ -251,6 +257,7 @@ jobs:
     displayName: Post Publish Notification
     condition: and(always(), eq(variables['publishNotificationsEnabled'], 'true'), ne(variables['Build.Reason'], 'PullRequest'))
     env:
+      IMAGEBUILDER_PUBLISH_REPO_PREFIX: ${{ parameters.publishConfig.PublishRegistry.repoPrefix }}
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
       SYSTEM_OIDCREQUESTURI: $(System.OidcRequestUri)
 
