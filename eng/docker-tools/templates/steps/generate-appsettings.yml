@@ -32,7 +32,7 @@ steps:
     } else {
       $appsettingsJsonContent = @"
     {
-      "PublishConfiguration": ${{ convertToJson(parameters.publishConfig) }},
+      "PublishConfiguration": $env:IMAGEBUILDER_PUBLISH_CONFIG_JSON,
       "BuildConfiguration": {
         "ArtifactStagingDirectory": "$artifactStagingDirectory"
       }
@@ -44,3 +44,5 @@ steps:
     Get-Content -Path "appsettings.json"
   displayName: Output ImageBuilder configuration
   condition: and(succeeded(), ${{ parameters.condition }})
+  env:
+    IMAGEBUILDER_PUBLISH_CONFIG_JSON: ${{ convertToJson(parameters.publishConfig) }}
