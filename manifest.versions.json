@@ -21,13 +21,13 @@
     "alpine|11.0|floating-tag-version": "alpine3.24",
     "alpine|10.0|floating-tag-version": "$(alpine|floating-tag-version)",
 
-    "aspire-dashboard|build-version": "17.1.0-preview.1.26601.1",
+    "aspire-dashboard|build-version": "17.1.0-preview.1.26610.4",
     "aspire-dashboard|product-version": "17.1.0",
     "aspire-dashboard|fixed-tag": "17.1.0",
     "aspire-dashboard|minor-tag": "17.1",
     "aspire-dashboard|major-tag": "17",
-    "aspire-dashboard|linux|x64|sha": "6978d868d32b173e2708e489abc2e57d061d7cbf2b5bd98aef42fec7030feb5365b490d60c446f192220d8f787b4fbcba50718f4302273748d4ff117c467ba2c",
-    "aspire-dashboard|linux|arm64|sha": "134f3f32401d5e9466c68ca1d337c1838af19976e19218a85c5425c681f7b4f8a47cbac09a3dff780da74d56ca6510c8373fd1110cb6fee2f926ede0b5ffc2cb",
+    "aspire-dashboard|linux|x64|sha": "a826a0acb5962de09d695b6d493c23c7946f378dc1d42aa8a7a801c9bd1f350d9da8640ae7bf60e4db7bc3299de115e145c3dcf35d1df41c5cc3b8c3a1b586d5",
+    "aspire-dashboard|linux|arm64|sha": "2c4e7dab2448270a3b47a1629ac9b5971f4733a04a744c2263d5bdc07c8b6394ef9e4bdde10c5c7b746f99f4f230dcb0bdf9f3adb27b1a649752740d47b73d13",
     "aspire-dashboard|base-url|main": "$(base-url|public|preview|nightly)",
     "aspire-dashboard|base-url|nightly": "$(base-url|public|preview|nightly)",
 
