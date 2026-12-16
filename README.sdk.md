@@ -137,6 +137,8 @@ Tags | Dockerfile | OS Version
 ---- | ---------- | ----------
 11.0.101-nanoserver-ltsc2025, 11.0-nanoserver-ltsc2025 | [Dockerfile](src/sdk/11.0/nanoserver-ltsc2025/amd64/Dockerfile) | Nano Server 2025
 11.0.101-windowsservercore-ltsc2025, 11.0-windowsservercore-ltsc2025 | [Dockerfile](src/sdk/11.0/windowsservercore-ltsc2025/amd64/Dockerfile) | Windows Server Core 2025
+11.0.101-nanoserver-ltsc2022, 11.0-nanoserver-ltsc2022 | [Dockerfile](src/sdk/11.0/nanoserver-ltsc2022/amd64/Dockerfile) | Nano Server 2022
+11.0.101-windowsservercore-ltsc2022, 11.0-windowsservercore-ltsc2022 | [Dockerfile](src/sdk/11.0/windowsservercore-ltsc2022/amd64/Dockerfile) | Windows Server Core 2022
 10.0.405-nanoserver-ltsc2025, 10.0-nanoserver-ltsc2025 | [Dockerfile](src/sdk/10.0/nanoserver-ltsc2025/amd64/Dockerfile) | Nano Server 2025
 10.0.405-windowsservercore-ltsc2025, 10.0-windowsservercore-ltsc2025 | [Dockerfile](src/sdk/10.0/windowsservercore-ltsc2025/amd64/Dockerfile) | Windows Server Core 2025
 10.0.405-nanoserver-ltsc2022, 10.0-nanoserver-ltsc2022 | [Dockerfile](src/sdk/10.0/nanoserver-ltsc2022/amd64/Dockerfile) | Nano Server 2022
