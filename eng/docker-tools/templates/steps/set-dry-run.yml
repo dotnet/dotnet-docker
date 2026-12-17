@@ -15,7 +15,7 @@ steps:
       # Public builds need to use dry-run mode since they don't publish anywhere.
       $dryRunArg="--dry-run"
     }
-    elseif (-not "$(officialRepoPrefixes)".Split(',').Contains("${{ parameters.publishConfig.PublishRegistry.repoPrefix }}"))
+    elseif (-not "$(officialRepoPrefixes)".Split(',').Contains([string]$env:IMAGEBUILDER_PUBLISH_REPO_PREFIX))
     {
       # If we're running an internal build on an official pipeline but not
       # publishing to an official repo prefix, then use dry run mode.
@@ -28,3 +28,5 @@ steps:
 
     echo "##vso[task.setvariable variable=dryRunArg]$dryRunArg"
   displayName: Set dry-run arg for non-prod
+  env:
+    IMAGEBUILDER_PUBLISH_REPO_PREFIX: ${{ parameters.publishConfig.PublishRegistry.repoPrefix }}
