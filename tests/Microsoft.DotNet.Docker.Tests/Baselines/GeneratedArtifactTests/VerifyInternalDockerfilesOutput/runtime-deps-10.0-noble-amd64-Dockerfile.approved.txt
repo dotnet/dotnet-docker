@@ -15,8 +15,8 @@ RUN apt-get update \
         # .NET dependencies
         libc6 \
         libgcc-s1 \
-        libicu74 \
-        libssl3t64 \
+        libicu \
+        libssl \
         libstdc++6 \
         tzdata \
         tzdata-legacy \

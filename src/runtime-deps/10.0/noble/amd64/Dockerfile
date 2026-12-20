@@ -1,4 +1,4 @@
-FROM ubuntu.azurecr.io/ubuntu:noble$(Write-Host('DOTNET-DOCKER-POC'))
+FROM ubuntu.azurecr.io/ubuntu:noble
 
 ENV \
     # UID of the non-root user 'app'
@@ -15,8 +15,8 @@ RUN apt-get update \
         # .NET dependencies
         libc6 \
         libgcc-s1 \
-        libicu74 \
-        libssl3t64 \
+        libicu \
+        libssl \
         libstdc++6 \
         tzdata \
         tzdata-legacy \
