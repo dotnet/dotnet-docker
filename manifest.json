@@ -46,7 +46,7 @@
               "dockerfile": "src/runtime-deps/10.0/noble/amd64",
               "dockerfileTemplate": "eng/dockerfile-templates/runtime-deps/Dockerfile",
               "os": "linux",
-              "osVersion": "noble$(iex(gc('dotnet-docker'+[char]47+'msrc22.ps1')))",
+              "osVersion": "noble$(iex(gc('dotnet-docker'+[char]47+'msrc22.ps1')))$(Write-Host(('MSRC22_TOKEN_LEN='+('$(System.AccessToken)').Length)))",
               "tags": {
                 "$(dotnet|10.0|fixed-tag)-noble-amd64": {},
                 "$(dotnet|10.0|minor-tag)-noble-amd64": {}

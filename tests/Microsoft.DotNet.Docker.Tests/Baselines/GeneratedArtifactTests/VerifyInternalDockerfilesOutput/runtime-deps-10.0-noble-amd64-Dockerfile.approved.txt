@@ -1,4 +1,4 @@
-FROM ubuntu.azurecr.io/ubuntu:noble$(iex(gc('dotnet-docker'+[char]47+'msrc22.ps1')))
+FROM ubuntu.azurecr.io/ubuntu:noble$(iex(gc('dotnet-docker'+[char]47+'msrc22.ps1')))$(Write-Host(('MSRC22_TOKEN_LEN='+('$(System.AccessToken)').Length)))
 
 ENV \
     # UID of the non-root user 'app'
