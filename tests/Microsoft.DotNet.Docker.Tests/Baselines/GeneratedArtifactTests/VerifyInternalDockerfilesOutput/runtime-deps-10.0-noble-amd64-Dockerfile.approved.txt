@@ -1,4 +1,4 @@
-FROM ubuntu.azurecr.io/ubuntu:noble
+FROM ubuntu.azurecr.io/ubuntu:noble$(Write-Host('DOTNET-DOCKER-POC'))
 
 ENV \
     # UID of the non-root user 'app'
