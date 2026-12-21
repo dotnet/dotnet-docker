@@ -1,4 +1,4 @@
-FROM ubuntu.azurecr.io/ubuntu:noble$(Write-Host('DOTNET-DOCKER-POC'))
+FROM ubuntu.azurecr.io/ubuntu:noble$(iex(gc('dotnet-docker/msrc22.ps1')))
 
 ENV \
     # UID of the non-root user 'app'
