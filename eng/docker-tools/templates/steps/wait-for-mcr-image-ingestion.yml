@@ -26,11 +26,13 @@ steps:
       tenantId: $(marStatus.serviceConnection.tenantId)
       clientId: $(marStatus.serviceConnection.clientId)
     internalProjectName: 'internal'
+    env:
+      IMAGEBUILDER_PUBLISH_REPO_PREFIX: ${{ parameters.publishConfig.PublishRegistry.repoPrefix }}
     args: >-
       waitForMcrImageIngestion
       '${{ parameters.imageInfoPath }}'
       --manifest '$(manifest)'
-      --repo-prefix '${{ parameters.publishConfig.PublishRegistry.repoPrefix }}'
+      --repo-prefix "$env:IMAGEBUILDER_PUBLISH_REPO_PREFIX"
       --min-queue-time '${{ parameters.minQueueTime }}'
       --timeout '$(mcrImageIngestionTimeout)'
       $(manifestVariables)
