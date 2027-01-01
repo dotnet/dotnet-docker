@@ -19,6 +19,10 @@ parameters:
 - name: args
   type: string
   default: null
+# Pass dynamic values here and use quoted $env: references in args to preserve literal wildcards.
+- name: env
+  type: object
+  default: {}
 - name: condition
   type: string
   default: succeeded()
@@ -48,6 +52,7 @@ steps:
     continueOnError: ${{ parameters.continueOnError }}
     condition: ${{ parameters.condition }}
     env:
+      ${{ insert }}: ${{ parameters.env }}
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
       SYSTEM_OIDCREQUESTURI: $(System.OidcRequestUri)
     inputs:
@@ -75,6 +80,7 @@ steps:
     displayName: ${{ parameters.displayName }}
     continueOnError: ${{ parameters.continueOnError }}
     condition: ${{ parameters.condition }}
+    env: ${{ parameters.env }}
     inputs:
       targetType: 'inline'
       script: >-
